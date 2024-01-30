@@ -113,6 +113,7 @@
         "codeception/module-doctrine2": "^3.0",
         "codeception/module-rest": "^3.3",
         "codeception/module-symfony": "^3.3",
+        "doctrine/doctrine-fixtures-bundle": "^3.5",
         "friendsofphp/php-cs-fixer": "^3.48",
         "symfony/maker-bundle": "*",
         "symfony/proxy-manager-bridge": "6.3.*"
