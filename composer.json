@@ -114,6 +114,7 @@
         "codeception/module-rest": "^3.3",
         "codeception/module-symfony": "^3.3",
         "friendsofphp/php-cs-fixer": "^3.48",
+        "symfony/maker-bundle": "*",
         "symfony/proxy-manager-bridge": "6.3.*"
     }
 }
