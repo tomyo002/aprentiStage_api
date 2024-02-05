@@ -31,15 +31,20 @@ class Poste
     #[ORM\Column(length: 1000)]
     private ?string $description = null;
 
+    #[ORM\OneToMany(mappedBy: 'postes', targetEntity: PosteEtudiant::class, orphanRemoval: true)]
+    private Collection $posteEtudiants;
+
+    public function __construct()
+    {
+        $this->posteEtudiants = new ArrayCollection();
+        $this->tagPostes = new ArrayCollection();
+    }
+
     #[ORM\ManyToOne(inversedBy: 'postes')]
     private ?Entreprise $entreprise = null;
 
     #[ORM\OneToMany(mappedBy: 'poste', targetEntity: TagPoste::class)]
     private Collection $tagPostes;
-    public function __construct()
-    {
-        $this->tagPostes = new ArrayCollection();
-    }
 
     public function getId(): ?int
     {
@@ -102,6 +107,36 @@ class Poste
     public function setDescription(string $description): static
     {
         $this->description = $description;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PosteEtudiant>
+     */
+    public function getPosteEtudiants(): Collection
+    {
+        return $this->posteEtudiants;
+    }
+
+    public function addPosteEtudiant(PosteEtudiant $posteEtudiant): static
+    {
+        if (!$this->posteEtudiants->contains($posteEtudiant)) {
+            $this->posteEtudiants->add($posteEtudiant);
+            $posteEtudiant->setPostes($this);
+        }
+
+        return $this;
+    }
+
+    public function removePosteEtudiant(PosteEtudiant $posteEtudiant): static
+    {
+        if ($this->posteEtudiants->removeElement($posteEtudiant)) {
+            // set the owning side to null (unless already changed)
+            if ($posteEtudiant->getPostes() === $this) {
+                $posteEtudiant->setPostes(null);
+            }
+        }
 
         return $this;
     }
