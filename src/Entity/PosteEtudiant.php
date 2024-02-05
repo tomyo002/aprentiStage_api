@@ -25,8 +25,8 @@ class PosteEtudiant
     #[ORM\JoinColumn(nullable: false)]
     private ?Poste $postes = null;
 
-    #[ORM\Column(type: Types::SMALLINT)]
-    private ?int $statut = null;
+    #[ORM\Column(length: 10, nullable: true)]
+    private ?string $statut = null;
 
     public function getId(): ?int
     {
@@ -69,12 +69,12 @@ class PosteEtudiant
         return $this;
     }
 
-    public function getStatut(): ?int
+    public function getStatut(): ?string
     {
         return $this->statut;
     }
 
-    public function setStatut(int $statut): static
+    public function setStatut(?string $statut): static
     {
         $this->statut = $statut;
 
