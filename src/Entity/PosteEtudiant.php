@@ -25,7 +25,7 @@ class PosteEtudiant
     #[ORM\JoinColumn(nullable: false)]
     private ?Poste $postes = null;
 
-    #[ORM\Column(length: 10, nullable: true)]
+    #[ORM\Column(length: 10, nullable: false)]
     private ?string $statut = null;
 
     public function getId(): ?int
