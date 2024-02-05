@@ -62,6 +62,7 @@ final class PosteFactory extends ModelFactory
             'label' => $label,
             'place' => self::faker()->city(),
             'end_date' => new \DateTime($datefin),
+            'entreprise' => EntrepriseFactory::random(),
         ];
     }
 
@@ -78,5 +79,11 @@ final class PosteFactory extends ModelFactory
     protected static function getClass(): string
     {
         return Poste::class;
+    }
+    public function getDependencies()
+    {
+        return [
+            EntrepriseFactory::class,
+        ];
     }
 }
