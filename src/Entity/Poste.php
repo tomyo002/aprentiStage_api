@@ -112,36 +112,6 @@ class Poste
     }
 
     /**
-     * @return Collection<int, PosteEtudiant>
-     */
-    public function getPosteEtudiants(): Collection
-    {
-        return $this->posteEtudiants;
-    }
-
-    public function addPosteEtudiant(PosteEtudiant $posteEtudiant): static
-    {
-        if (!$this->posteEtudiants->contains($posteEtudiant)) {
-            $this->posteEtudiants->add($posteEtudiant);
-            $posteEtudiant->setPostes($this);
-        }
-
-        return $this;
-    }
-
-    public function removePosteEtudiant(PosteEtudiant $posteEtudiant): static
-    {
-        if ($this->posteEtudiants->removeElement($posteEtudiant)) {
-            // set the owning side to null (unless already changed)
-            if ($posteEtudiant->getPostes() === $this) {
-                $posteEtudiant->setPostes(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
      * @return Collection<int, TagPoste>
      */
     public function getTagPostes(): Collection
@@ -179,6 +149,36 @@ class Poste
     public function setEntreprise(?Entreprise $entreprise): static
     {
         $this->entreprise = $entreprise;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PosteEtudiant>
+     */
+    public function getPosteEtudiants(): Collection
+    {
+        return $this->posteEtudiants;
+    }
+
+    public function addPosteEtudiant(PosteEtudiant $posteEtudiant): static
+    {
+        if (!$this->posteEtudiants->contains($posteEtudiant)) {
+            $this->posteEtudiants->add($posteEtudiant);
+            $posteEtudiant->setPostes($this);
+        }
+
+        return $this;
+    }
+
+    public function removePosteEtudiant(PosteEtudiant $posteEtudiant): static
+    {
+        if ($this->posteEtudiants->removeElement($posteEtudiant)) {
+            // set the owning side to null (unless already changed)
+            if ($posteEtudiant->getPostes() === $this) {
+                $posteEtudiant->setPostes(null);
+            }
+        }
 
         return $this;
     }
