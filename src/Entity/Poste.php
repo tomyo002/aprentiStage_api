@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\PosteRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -31,6 +33,13 @@ class Poste
 
     #[ORM\ManyToOne(inversedBy: 'postes')]
     private ?Entreprise $entreprise = null;
+
+    #[ORM\OneToMany(mappedBy: 'poste', targetEntity: TagPoste::class)]
+    private Collection $tagPostes;
+    public function __construct()
+    {
+        $this->tagPostes = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -93,6 +102,36 @@ class Poste
     public function setDescription(string $description): static
     {
         $this->description = $description;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, TagPoste>
+     */
+    public function getTagPostes(): Collection
+    {
+        return $this->tagPostes;
+    }
+
+    public function addTagPoste(TagPoste $tagPoste): static
+    {
+        if (!$this->tagPostes->contains($tagPoste)) {
+            $this->tagPostes->add($tagPoste);
+            $tagPoste->setPoste($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTagPoste(TagPoste $tagPoste): static
+    {
+        if ($this->tagPostes->removeElement($tagPoste)) {
+            // set the owning side to null (unless already changed)
+            if ($tagPoste->getPoste() === $this) {
+                $tagPoste->setPoste(null);
+            }
+        }
 
         return $this;
     }
