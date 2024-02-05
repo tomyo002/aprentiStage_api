@@ -47,9 +47,10 @@ final class PosteEtudiantFactory extends ModelFactory
     protected function getDefaults(): array
     {
         return [
-            'cv' => self::faker()->text(),
+            'cv' => file_get_contents(__DIR__.'/../../public/images/model-cv.jpg'),
             'postes' => PosteFactory::new(),
             'students' => UserFactory::new(),
+            'statut' => 0,
         ];
     }
 
@@ -59,7 +60,7 @@ final class PosteEtudiantFactory extends ModelFactory
     protected function initialize(): self
     {
         return $this
-            // ->afterInstantiate(function(PosteEtudiant $posteEtudiant): void {})
+            // ->afterInstantiate(function(PosteEtudiantFixtures $posteEtudiant): void {})
         ;
     }
 

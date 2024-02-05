@@ -22,7 +22,7 @@ class PosteEtudiantRepository extends ServiceEntityRepository
     }
 
 //    /**
-//     * @return PosteEtudiant[] Returns an array of PosteEtudiant objects
+//     * @return PosteEtudiantFixtures[] Returns an array of PosteEtudiantFixtures objects
 //     */
 //    public function findByExampleField($value): array
 //    {
@@ -36,7 +36,7 @@ class PosteEtudiantRepository extends ServiceEntityRepository
 //        ;
 //    }
 
-//    public function findOneBySomeField($value): ?PosteEtudiant
+//    public function findOneBySomeField($value): ?PosteEtudiantFixtures
 //    {
 //        return $this->createQueryBuilder('p')
 //            ->andWhere('p.exampleField = :val')
