@@ -3,28 +3,42 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use App\Repository\PosteEtudiantRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: PosteEtudiantRepository::class)]
 #[ApiResource]
+#[Get(normalizationContext: ['groups' => ['User_read']])]
+#[GetCollection(normalizationContext: ['groups' => ['User_read']])]
+#[Post]
+#[Patch]
+#[Delete]
 class PosteEtudiant
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['User_read'])]
     private ?int $id = null;
 
     #[ORM\Column(type: Types::BLOB)]
-    private $cv = null;
+    private $cv;
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['User_read'])]
     private ?User $students = null;
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['User_read'])]
     private ?Poste $postes = null;
 
     #[ORM\Column(length: 10, nullable: false)]
