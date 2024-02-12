@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    <div class="body_form">
+        <div class="form">
+            <a href="" class="form_link transparent">&lt; Accueil</a>
+            <h1>Inscription</h1>
+            <img src="{{ asset('/images/logo_2.png') }}">
+
+            {{ form_errors(registrationForm) }}
+
+            {{ form_start(registrationForm, {'attr': {'class': 'log'}}) }}
+            <div class="form_container">
+                {{ form_row(registrationForm.email) }}
+                {{ form_row(registrationForm.login) }}
+            </div>
+            <div class="form_container">
+                {{ form_row(registrationForm.lastname) }}
+                {{ form_row(registrationForm.firstname) }}
+            </div>
+            {{ form_row(registrationForm.plainPassword, {
+                label: 'Mot de passe'
+            }) }}
+
+            <button type="submit" class="btn">S'inscrire</button>
+            <div class="mb-3">
+                <a href="" class="form_link">Se connecter</a>
+            </div>
+            {{ form_end(registrationForm) }}
+        </div>
+    </div>
+{% endblock %}
