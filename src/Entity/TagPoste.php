@@ -3,11 +3,15 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use App\Repository\TagPosteRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: TagPosteRepository::class)]
 #[ApiResource]
+#[Get]
+#[GetCollection]
 class TagPoste
 {
     #[ORM\Id]
