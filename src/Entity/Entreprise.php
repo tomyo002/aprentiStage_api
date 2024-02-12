@@ -2,12 +2,18 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use App\Repository\EntrepriseRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: EntrepriseRepository::class)]
+#[ApiResource]
+#[Get]
+#[GetCollection]
 class Entreprise
 {
     #[ORM\Id]
@@ -21,7 +27,7 @@ class Entreprise
     #[ORM\Column(length: 255)]
     private ?string $address = null;
 
-    #[ORM\OneToMany(mappedBy: 'entreprise', targetEntity: poste::class)]
+    #[ORM\OneToMany(mappedBy: 'entreprise', targetEntity: Poste::class)]
     private Collection $postes;
 
     public function __construct()
