@@ -3,15 +3,21 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use App\Repository\TagPosteRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: TagPosteRepository::class)]
 #[ApiResource]
+#[UniqueEntity(fields: ['poste', 'tag'])]
 #[Get]
 #[GetCollection]
+#[Post(security: "is_granted('ROLE_ADMIN')")]
 class TagPoste
 {
     #[ORM\Id]
