@@ -2,12 +2,14 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\Controller\PosteEtudiantController;
 use App\Repository\PosteEtudiantRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -20,6 +22,23 @@ use Symfony\Component\Serializer\Annotation\Groups;
 #[Post]
 #[Patch]
 #[Delete]
+#[Get(
+    uriTemplate: '/poste_etudiants/{id}/cv',
+    formats: [
+        'png' => 'image/png',
+    ],
+    controller: PosteEtudiantController::class,
+    openapiContext: [
+        'content' => [
+            'image/png' => [
+                'schema' => [
+                    'type' => 'string',
+                    'format' => 'binary',
+                ],
+            ],
+        ],
+    ],
+)]
 class PosteEtudiant
 {
     #[ORM\Id]
@@ -34,6 +53,7 @@ class PosteEtudiant
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
     #[ORM\JoinColumn(nullable: false)]
     #[Groups(['User_read'])]
+    #[ApiProperty(example: 'api/users/0')]
     private ?User $students = null;
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
@@ -42,6 +62,7 @@ class PosteEtudiant
     private ?Poste $postes = null;
 
     #[ORM\Column(length: 10, nullable: false)]
+    #[Groups(['User_read'])]
     private ?string $statut = null;
 
     public function getId(): ?int
