@@ -48,8 +48,8 @@ final class PosteEtudiantFactory extends ModelFactory
     {
         return [
             'cv' => file_get_contents(__DIR__.'/../../public/images/model-cv.jpg'),
-            'postes' => PosteFactory::new(),
-            'students' => UserFactory::new(),
+            'postes' => PosteFactory::random(),
+            'students' => UserFactory::random(),
             'statut' => 0,
         ];
     }
