@@ -20,7 +20,8 @@ use Symfony\Component\Serializer\Annotation\Groups;
 #[Get]
 #[Patch(
     normalizationContext: ['groups' => ['User_read']],
-    denormalizationContext: ['groups' => ['User_write']]
+    denormalizationContext: ['groups' => ['User_write']],
+    security: "is_granted('ROLE_USER') and user==object"
 )]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
