@@ -18,7 +18,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
 )]
 #[Get]
 #[Patch(
-    normalizationContext: ['groups' => ['User_read']]
+    normalizationContext: ['groups' => ['User_read']],
+    denormalizationContext: ['groups' => ['User_write']]
 )]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
