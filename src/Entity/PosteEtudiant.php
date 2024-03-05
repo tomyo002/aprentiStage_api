@@ -19,8 +19,8 @@ use Symfony\Component\Serializer\Annotation\Groups;
 #[ApiResource]
 #[Get(normalizationContext: ['groups' => ['User_read']])]
 #[GetCollection(normalizationContext: ['groups' => ['User_read']])]
-#[Post]
-#[Patch]
+#[Post(normalizationContext: ['groups' => ['User_read']], denormalizationContext: ['groups' => ['User_write']])]
+#[Patch(normalizationContext: ['groups' => ['User_read']], denormalizationContext: ['groups' => ['User_write']])]
 #[Delete]
 #[Get(
     uriTemplate: '/poste_etudiants/{id}/cv',
@@ -44,7 +44,7 @@ class PosteEtudiant
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['User_read'])]
+    #[Groups(['User_read', 'User_write'])]
     private ?int $id = null;
 
     #[ORM\Column(type: Types::BLOB)]
@@ -52,17 +52,17 @@ class PosteEtudiant
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['User_read'])]
+    #[Groups(['User_read', 'User_write'])]
     #[ApiProperty(example: 'api/users/0')]
     private ?User $students = null;
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['User_read'])]
+    #[Groups(['User_read', 'User_write'])]
     private ?Poste $postes = null;
 
     #[ORM\Column(length: 10, nullable: false)]
-    #[Groups(['User_read'])]
+    #[Groups(['User_read', 'User_write'])]
     private ?string $statut = null;
 
     public function getId(): ?int
