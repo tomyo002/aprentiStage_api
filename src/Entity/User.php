@@ -34,6 +34,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 100, unique: true)]
+    #[Groups(['User_write'])]
     private ?string $email = null;
 
     #[ORM\Column]
@@ -43,18 +44,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @var ?string The hashed password
      */
     #[ORM\Column]
+    #[Groups(['User_write'])]
     private ?string $password = null;
 
     #[ORM\Column(length: 100)]
-    #[Groups(['User_read'])]
+    #[Groups(['User_read', 'User_write'])]
     private ?string $login = null;
 
     #[ORM\Column(length: 40)]
-    #[Groups(['User_read'])]
+    #[Groups(['User_read', 'User_write'])]
     private ?string $lastname = null;
 
     #[ORM\Column(length: 30)]
-    #[Groups(['User_read'])]
+    #[Groups(['User_read', 'User_write'])]
     private ?string $firstname = null;
 
     #[ORM\OneToMany(mappedBy: 'students', targetEntity: PosteEtudiant::class, orphanRemoval: true)]
