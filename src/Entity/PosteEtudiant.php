@@ -49,12 +49,13 @@ class PosteEtudiant
     private ?int $id = null;
 
     #[ORM\Column(type: Types::BLOB)]
+    #[ORM\JoinColumn(nullable: true)]
     private $cv;
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
     #[ORM\JoinColumn(nullable: false)]
     #[Groups(['User_read', 'User_write'])]
-    #[ApiProperty(example: 'api/users/0')]
+    #[ApiProperty(example: '/api/users/0')]
     private ?User $students = null;
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
