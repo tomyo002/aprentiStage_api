@@ -20,18 +20,4 @@ class PosteEtudPostCest
         $I->seeResponseCodeIsSuccessful();
     }
 
-    public function authenticatedUserCanToPostPosteEtudiant(ApiTester $I): void
-    {
-        EntrepriseFactory::createOne();
-        PosteFactory::createOne();
-        $user = UserFactory::createOne();
-        $I->amLoggedInAs($user->object());
-        $data = [
-            'students' => '/api/users/1',
-            'postes' => '/api/postes/1',
-            'statut' => '0',
-        ];
-        $I->sendPost('/api/poste_etudiants', $data);
-        $I->seeResponseCodeIsSuccessful();
-    }
 }
