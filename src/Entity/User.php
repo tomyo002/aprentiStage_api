@@ -2,6 +2,9 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Patch;
 use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -9,7 +12,17 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Serializer\Annotation\Groups;
 
+#[ApiResource(
+    normalizationContext: ['groups' => ['User_read']]
+)]
+#[Get]
+#[Patch(
+    normalizationContext: ['groups' => ['User_read', 'User_me']],
+    denormalizationContext: ['groups' => ['User_write']],
+    security: "is_granted('ROLE_USER') and user==object"
+)]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
@@ -18,9 +31,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['User_read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100, unique: true)]
+    #[Groups(['User_write', 'User_me'])]
     private ?string $email = null;
 
     #[ORM\Column]
@@ -30,15 +45,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @var ?string The hashed password
      */
     #[ORM\Column]
+    #[Groups(['User_write'])]
     private ?string $password = null;
 
     #[ORM\Column(length: 100)]
+    #[Groups(['User_read', 'User_write'])]
     private ?string $login = null;
 
     #[ORM\Column(length: 40)]
+    #[Groups(['User_read', 'User_write'])]
     private ?string $lastname = null;
 
     #[ORM\Column(length: 30)]
+    #[Groups(['User_read', 'User_write'])]
     private ?string $firstname = null;
 
     #[ORM\OneToMany(mappedBy: 'students', targetEntity: PosteEtudiant::class, orphanRemoval: true)]
