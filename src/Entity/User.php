@@ -19,7 +19,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
 )]
 #[Get]
 #[Patch(
-    normalizationContext: ['groups' => ['User_read']],
+    normalizationContext: ['groups' => ['User_read', 'User_me']],
     denormalizationContext: ['groups' => ['User_write']],
     security: "is_granted('ROLE_USER') and user==object"
 )]
@@ -35,7 +35,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 100, unique: true)]
-    #[Groups(['User_write'])]
+    #[Groups(['User_write', 'User_me'])]
     private ?string $email = null;
 
     #[ORM\Column]
