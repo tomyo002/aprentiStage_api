@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Api;
+namespace App\Tests\Api\tagPoste;
 
 use App\Factory\EntrepriseFactory;
 use App\Factory\PosteFactory;
@@ -12,20 +12,20 @@ use App\Factory\UserFactory;
 use App\Tests\Support\ApiTester;
 use Codeception\Util\HttpCode;
 
-class TagPostePostCest
+class TagPosteDeleteCest
 {
-    public function anonymousUserForbiddenToPatchTagPoste(ApiTester $I): void
+    public function anonymousUserForbiddenToDeleteTagPoste(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
         TagFactory::createOne();
         TagPosteFactory::createOne();
-        $I->sendPost('/api/tag_postes');
+        $I->sendDelete('/api/tag_postes/1');
         $I->seeCurrentRouteIs('app_login');
         $I->seeResponseCodeIsSuccessful();
     }
 
-    public function authenticatedUserForbiddenToPatchTagPoste(ApiTester $I): void
+    public function authenticatedUserForbiddenToDeleteTagPoste(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
@@ -33,28 +33,19 @@ class TagPostePostCest
         TagPosteFactory::createOne();
         $user = UserFactory::createOne();
         $I->amLoggedInAs($user->object());
-        $I->sendPost('/api/tag_postes');
+        $I->sendDelete('/api/tag_postes/1');
         $I->seeResponseCodeIs(HttpCode::FORBIDDEN);
     }
 
-    public function tagPosteUnicityTest(ApiTester $I)
+    public function adminCanPatchTagPoste(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
         TagFactory::createOne();
+        TagPosteFactory::createOne();
         $user = UserFactory::createOne(['roles' => ['ROLE_ADMIN']]);
         $I->amLoggedInAs($user->object());
-        $data = [
-            'poste' => '/api/postes/1',
-            'tag' => '/api/tags/1',
-            'value' => 5,
-        ];
-        $I->sendPost('/api/tag_postes', $data);
-
+        $I->sendDelete('/api/tag_postes/1');
         $I->seeResponseCodeIsSuccessful();
-
-        $I->sendPost('/api/tag_postes', $data);
-
-        $I->seeResponseCodeIs(HttpCode::UNPROCESSABLE_ENTITY);
     }
 }

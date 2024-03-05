@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Api;
+namespace App\Tests\Api\poste;
 
 use App\Factory\EntrepriseFactory;
 use App\Factory\PosteFactory;
@@ -12,7 +12,7 @@ use Codeception\Util\HttpCode;
 
 class PostePostCest
 {
-    public function anonymousUserForbiddenToPatchPoste(ApiTester $I): void
+    public function anonymousUserForbiddenToPostPoste(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
@@ -21,7 +21,7 @@ class PostePostCest
         $I->seeResponseCodeIsSuccessful();
     }
 
-    public function authenticatedUserForbiddenToPatchPoste(ApiTester $I): void
+    public function authenticatedUserForbiddenToPostPoste(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
         PosteFactory::createOne();

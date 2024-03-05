@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Api;
+namespace App\Tests\Api\tagPoste;
 
 use App\Entity\TagPoste;
 use App\Factory\EntrepriseFactory;

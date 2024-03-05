@@ -2,50 +2,41 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Api;
+namespace App\Tests\Api\poste;
 
 use App\Factory\EntrepriseFactory;
 use App\Factory\PosteFactory;
-use App\Factory\TagFactory;
-use App\Factory\TagPosteFactory;
 use App\Factory\UserFactory;
 use App\Tests\Support\ApiTester;
 use Codeception\Util\HttpCode;
 
-class TagPosteDeleteCest
+class PosteDeleteCest
 {
-    public function anonymousUserForbiddenToDeleteTagPoste(ApiTester $I): void
+    public function anonymousUserForbiddenToDeletePoste(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
-        TagFactory::createOne();
-        TagPosteFactory::createOne();
-        $I->sendDelete('/api/tag_postes/1');
-        $I->seeCurrentRouteIs('app_login');
+        $I->sendDelete('/api/postes/1');
         $I->seeResponseCodeIsSuccessful();
     }
 
-    public function authenticatedUserForbiddenToDeleteTagPoste(ApiTester $I): void
+    public function authenticatedUserForbiddenToDeletePoste(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
-        TagFactory::createOne();
-        TagPosteFactory::createOne();
         $user = UserFactory::createOne();
         $I->amLoggedInAs($user->object());
-        $I->sendDelete('/api/tag_postes/1');
+        $I->sendDelete('/api/postes/1');
         $I->seeResponseCodeIs(HttpCode::FORBIDDEN);
     }
 
-    public function adminCanPatchTagPoste(ApiTester $I): void
+    public function adminCanDeletePoste(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
-        TagFactory::createOne();
-        TagPosteFactory::createOne();
         $user = UserFactory::createOne(['roles' => ['ROLE_ADMIN']]);
         $I->amLoggedInAs($user->object());
-        $I->sendDelete('/api/tag_postes/1');
+        $I->sendDelete('/api/postes/1');
         $I->seeResponseCodeIsSuccessful();
     }
 }
