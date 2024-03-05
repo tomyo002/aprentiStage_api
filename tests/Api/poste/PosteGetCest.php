@@ -2,14 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Api;
+namespace App\Tests\Api\poste;
 
 use App\Entity\Poste;
-use App\Entity\TagPoste;
 use App\Factory\EntrepriseFactory;
 use App\Factory\PosteFactory;
-use App\Factory\TagFactory;
-use App\Factory\TagPosteFactory;
 use App\Tests\Support\ApiTester;
 
 class PosteGetCest

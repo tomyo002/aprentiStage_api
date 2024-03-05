@@ -17,11 +17,11 @@ use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: PosteEtudiantRepository::class)]
 #[ApiResource]
-#[Get(normalizationContext: ['groups' => ['User_read']])]
-#[GetCollection(normalizationContext: ['groups' => ['User_read']])]
-#[Post(normalizationContext: ['groups' => ['User_read']], denormalizationContext: ['groups' => ['User_write']])]
-#[Patch(normalizationContext: ['groups' => ['User_read']], denormalizationContext: ['groups' => ['User_write']])]
-#[Delete]
+#[Get(normalizationContext: ['groups' => ['User_read']], security: "is_granted('ROLE_USER')")]
+#[GetCollection(normalizationContext: ['groups' => ['User_read']], security: "is_granted('ROLE_USER')")]
+#[Post(normalizationContext: ['groups' => ['User_read']], denormalizationContext: ['groups' => ['User_write']], security: "is_granted('ROLE_USER')")]
+#[Patch(normalizationContext: ['groups' => ['User_read']], denormalizationContext: ['groups' => ['User_write']], security: "is_granted('ROLE_USER')")]
+#[Delete(security: "is_granted('ROLE_USER')")]
 #[Get(
     uriTemplate: '/poste_etudiants/{id}/cv',
     formats: [
@@ -38,6 +38,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
             ],
         ],
     ],
+    security: "is_granted('ROLE_USER')",
 )]
 class PosteEtudiant
 {
