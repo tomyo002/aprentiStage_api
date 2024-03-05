@@ -45,4 +45,31 @@ class UserPatchCest
         // 3. 'Assert'
         $I->seeResponseCodeIs(HttpCode::FORBIDDEN);
     }
+    public function authenticatedUserCanPatchOwnData(ApiTester $I): void
+    {
+        // 1. 'Arrange'
+        $dataInit = [
+            'lastname' => 'lastname1',
+            'firstname' => 'firstname1',
+            'login' => 'login1',
+        ];
+
+        /** @var $user User */
+        $user = UserFactory::createOne($dataInit)->object();
+        $I->amLoggedInAs($user);
+
+        // 2. 'Act'
+        $dataPatch = [
+            'lastname' => 'lastname2',
+            'firstname' => 'firstname2',
+            'login' => 'login2',
+        ];
+        $I->sendPatch('/api/users/1', $dataPatch);
+
+        // 3. 'Assert'
+        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseIsJson();
+        $I->seeResponseIsAnEntity(User::class, '/api/users/1');
+        $I->seeResponseIsAnItem(self::expectedProperties(), $dataPatch);
+    }
 }
