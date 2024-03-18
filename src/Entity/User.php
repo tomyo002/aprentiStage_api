@@ -42,7 +42,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
 #[Patch(
     normalizationContext: ['groups' => ['User_read', 'User_me']],
     denormalizationContext: ['groups' => ['User_write']],
-    security: "is_granted('ROLE_USER') and user==object"
+    security: "is_granted('ROLE_ADMIN') and user==object"
 )]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
@@ -70,15 +70,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 100)]
-    #[Groups(['User_read', 'User_write'])]
+    #[Groups(['User_read', 'User_write', 'User_me'])]
     private ?string $login = null;
 
     #[ORM\Column(length: 40)]
-    #[Groups(['User_read', 'User_write'])]
+    #[Groups(['User_read', 'User_write', 'User_me'])]
     private ?string $lastname = null;
 
     #[ORM\Column(length: 30)]
-    #[Groups(['User_read', 'User_write'])]
+    #[Groups(['User_read', 'User_write',  'User_me'])]
     private ?string $firstname = null;
 
     #[ORM\OneToMany(mappedBy: 'students', targetEntity: PosteEtudiant::class, orphanRemoval: true)]
