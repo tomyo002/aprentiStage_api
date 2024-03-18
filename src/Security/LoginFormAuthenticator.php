@@ -52,7 +52,7 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
 
         // For example:
         // return new RedirectResponse($this->urlGenerator->generate('some_route'));
-        return new RedirectResponse($this->urlGenerator->generate('api_doc'));
+        return new RedirectResponse('http://localhost:5173/');
     }
 
     protected function getLoginUrl(Request $request): string
@@ -60,7 +60,7 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         return $this->urlGenerator->generate(self::LOGIN_ROUTE);
     }
 
-    public function start(Request $request, ?AuthenticationException $authException = null): RedirectResponse
+    public function start(Request $request, AuthenticationException $authException = null): RedirectResponse
     {
         /** @var string $route current route */
         $route = $request->get('_route');
