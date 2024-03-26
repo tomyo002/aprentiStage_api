@@ -1,11 +1,10 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Connexion{% endblock %}
-
 {% block body %}
     <div class="body_form">
         <div class="form">
-            <a href="" class="form_link transparent">&lt; Accueil</a>
+            <a href="http://localhost:5173" class="form_link transparent">&lt; Accueil</a>
             <h1 class="h3 mb-3 font-weight-normal">Connexion</h1>
             <img src="{{ asset('/images/logo_2.png') }}">
             <form method="post" name="login" class="log">
@@ -32,7 +31,7 @@
                            value="{{ csrf_token('authenticate') }}"
                     >
                     <div class="mb-3">
-                        <a href="" class="form_link">Créer un compte</a>
+                        <a href="/register" class="form_link">Créer un compte</a>
                     </div>
                     <label>
                         <input type="checkbox" name="_remember_me" checked>

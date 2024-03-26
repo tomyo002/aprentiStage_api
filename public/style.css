@@ -1,0 +1,23 @@
+html,body{
+    height: 100%;
+    width: 100%;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.form{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid black;
+    border-radius: 10%;
+    padding: 20px 100px;
+}
+h1{
+    text-align: center;
+}
+img{
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
