@@ -17,7 +17,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: TagRepository::class)]
 #[ApiResource(order: ['id' => 'ASC'])]
-#[ApiFilter(OrderFilter::class, properties: ['id'])]
+#[ApiFilter(OrderFilter::class, properties: ['name'])]
 #[Get]
 #[GetCollection]
 #[Post(security: "is_granted('ROLE_ADMIN')")]
