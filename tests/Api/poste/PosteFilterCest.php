@@ -1,6 +1,8 @@
 <?php
 
-namespace Api\poste;
+declare(strict_types=1);
+
+namespace App\Tests\Api\poste;
 
 class PosteFilterCest
 {
