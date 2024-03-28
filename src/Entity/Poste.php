@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Odm\Filter\OrderFilter;
+use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
@@ -15,7 +17,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PosteRepository::class)]
-#[ApiResource]
+#[ApiResource(order: ['start_date' => 'ASC'])]
+#[ApiFilter(OrderFilter::class, properties: ['start_date', 'end_date',  'place', 'description'])]
 #[Get]
 #[GetCollection]
 #[Post(security: "is_granted('ROLE_ADMIN')")]

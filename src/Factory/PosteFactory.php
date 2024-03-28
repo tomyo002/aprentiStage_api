@@ -43,6 +43,7 @@ final class PosteFactory extends ModelFactory
      * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#model-factories
      *
      * @todo add your default values here
+     *
      * @throws \Exception
      */
     protected function getDefaults(): array
@@ -80,6 +81,7 @@ final class PosteFactory extends ModelFactory
     {
         return Poste::class;
     }
+
     public function getDependencies()
     {
         return [

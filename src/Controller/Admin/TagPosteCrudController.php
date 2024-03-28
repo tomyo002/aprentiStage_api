@@ -8,8 +8,6 @@ use App\Repository\TagRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class TagPosteCrudController extends AbstractCrudController
 {
@@ -17,7 +15,6 @@ class TagPosteCrudController extends AbstractCrudController
     {
         return TagPoste::class;
     }
-
 
     public function configureFields(string $pageName): iterable
     {
@@ -47,5 +44,4 @@ class TagPosteCrudController extends AbstractCrudController
             }),
         ];
     }
-
 }

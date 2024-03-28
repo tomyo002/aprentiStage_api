@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Tests\Api\tag;
@@ -20,6 +21,7 @@ class TagPatchCest
             'tagPostes' => 'array',
         ];
     }
+
     public function anonymousUserForbiddenToPatchTag(ApiTester $I): void
     {
         TagFactory::createOne();

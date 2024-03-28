@@ -19,6 +19,7 @@ class UserPatchCest
             'email' => 'string:email',
         ];
     }
+
     public function anonymousUserForbiddenToPatchUser(ApiTester $I): void
     {
         // 1. 'Arrange'
@@ -45,6 +46,7 @@ class UserPatchCest
         // 3. 'Assert'
         $I->seeResponseCodeIs(HttpCode::FORBIDDEN);
     }
+
     public function authenticatedUserCanPatchOwnData(ApiTester $I): void
     {
         // 1. 'Arrange'
