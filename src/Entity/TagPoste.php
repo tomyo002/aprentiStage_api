@@ -15,8 +15,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: TagPosteRepository::class)]
-#[ApiResource(order: ['tag' => 'ASC'])]
-#[ApiFilter(OrderFilter::class, properties: ['tag'])]
+#[ApiResource]
 #[UniqueEntity(fields: ['poste', 'tag'])]
 #[Get]
 #[GetCollection]
