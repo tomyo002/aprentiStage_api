@@ -18,7 +18,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PosteRepository::class)]
 #[ApiResource(order: ['start_date' => 'ASC'])]
-#[ApiFilter(OrderFilter::class, properties: ['start_date', 'end_date',  'place', 'description', '$tagPostes'])]
+#[ApiFilter(OrderFilter::class, properties: ['start_date', 'end_date',  'place', 'description'])]
 #[Get]
 #[GetCollection]
 #[Post(security: "is_granted('ROLE_ADMIN')")]
