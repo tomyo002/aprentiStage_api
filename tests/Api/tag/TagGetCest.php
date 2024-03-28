@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Tests\Api\tag;
@@ -18,6 +19,7 @@ class TagGetCest
             'tagPostes' => 'array',
         ];
     }
+
     public function getTags(ApiTester $I): void
     {
         TagFactory::createMany(5);

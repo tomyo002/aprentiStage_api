@@ -6,7 +6,6 @@ namespace App\Tests\Api\posteEtudiant;
 
 use App\Factory\EntrepriseFactory;
 use App\Factory\PosteFactory;
-use App\Factory\UserFactory;
 use App\Tests\Support\ApiTester;
 
 class PosteEtudPostCest
@@ -19,5 +18,4 @@ class PosteEtudPostCest
         $I->seeCurrentRouteIs('app_login');
         $I->seeResponseCodeIsSuccessful();
     }
-
 }

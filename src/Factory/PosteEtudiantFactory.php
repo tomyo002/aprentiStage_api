@@ -11,21 +11,21 @@ use Zenstruck\Foundry\RepositoryProxy;
 /**
  * @extends ModelFactory<PosteEtudiant>
  *
- * @method        PosteEtudiant|Proxy create(array|callable $attributes = [])
- * @method static PosteEtudiant|Proxy createOne(array $attributes = [])
- * @method static PosteEtudiant|Proxy find(object|array|mixed $criteria)
- * @method static PosteEtudiant|Proxy findOrCreate(array $attributes)
- * @method static PosteEtudiant|Proxy first(string $sortedField = 'id')
- * @method static PosteEtudiant|Proxy last(string $sortedField = 'id')
- * @method static PosteEtudiant|Proxy random(array $attributes = [])
- * @method static PosteEtudiant|Proxy randomOrCreate(array $attributes = [])
+ * @method        PosteEtudiant|Proxy                     create(array|callable $attributes = [])
+ * @method static PosteEtudiant|Proxy                     createOne(array $attributes = [])
+ * @method static PosteEtudiant|Proxy                     find(object|array|mixed $criteria)
+ * @method static PosteEtudiant|Proxy                     findOrCreate(array $attributes)
+ * @method static PosteEtudiant|Proxy                     first(string $sortedField = 'id')
+ * @method static PosteEtudiant|Proxy                     last(string $sortedField = 'id')
+ * @method static PosteEtudiant|Proxy                     random(array $attributes = [])
+ * @method static PosteEtudiant|Proxy                     randomOrCreate(array $attributes = [])
  * @method static PosteEtudiantRepository|RepositoryProxy repository()
- * @method static PosteEtudiant[]|Proxy[] all()
- * @method static PosteEtudiant[]|Proxy[] createMany(int $number, array|callable $attributes = [])
- * @method static PosteEtudiant[]|Proxy[] createSequence(iterable|callable $sequence)
- * @method static PosteEtudiant[]|Proxy[] findBy(array $attributes)
- * @method static PosteEtudiant[]|Proxy[] randomRange(int $min, int $max, array $attributes = [])
- * @method static PosteEtudiant[]|Proxy[] randomSet(int $number, array $attributes = [])
+ * @method static PosteEtudiant[]|Proxy[]                 all()
+ * @method static PosteEtudiant[]|Proxy[]                 createMany(int $number, array|callable $attributes = [])
+ * @method static PosteEtudiant[]|Proxy[]                 createSequence(iterable|callable $sequence)
+ * @method static PosteEtudiant[]|Proxy[]                 findBy(array $attributes)
+ * @method static PosteEtudiant[]|Proxy[]                 randomRange(int $min, int $max, array $attributes = [])
+ * @method static PosteEtudiant[]|Proxy[]                 randomSet(int $number, array $attributes = [])
  */
 final class PosteEtudiantFactory extends ModelFactory
 {

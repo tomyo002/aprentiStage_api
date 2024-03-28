@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Tests\Api\posteEtudiant;
@@ -21,6 +22,7 @@ class PosteEtudPatchCest
             'statut' => 'string',
         ];
     }
+
     public function anonymousUserForbiddenToPatchPosteEtudiant(ApiTester $I): void
     {
         EntrepriseFactory::createOne();

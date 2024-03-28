@@ -17,6 +17,7 @@ class UserGetCest
             'lastname' => 'string',
         ];
     }
+
     public function anonymousUserGetSimpleUserElement(ApiTester $I): void
     {
         // 1. 'Arrange'
@@ -36,6 +37,7 @@ class UserGetCest
         $I->seeResponseIsAnEntity(User::class, '/api/users/1');
         $I->seeResponseIsAnItem(self::expectedProperties(), $data);
     }
+
     public function authenticatedUserGetSimpleUserElementForOthers(ApiTester $I): void
     {
         // 1. 'Arrange'

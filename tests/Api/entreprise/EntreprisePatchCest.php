@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Tests\Api\entreprise;
@@ -20,6 +21,7 @@ class EntreprisePatchCest
             'postes' => 'array',
         ];
     }
+
     public function anonymousUserForbiddenToPatchEntreprise(ApiTester $I): void
     {
         EntrepriseFactory::createOne();
