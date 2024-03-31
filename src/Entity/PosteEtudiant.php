@@ -9,7 +9,9 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model;
 use App\Controller\PosteEtudiantController;
+use App\Controller\PosteEtudiantPostController;
 use App\Repository\PosteEtudiantRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -19,7 +21,30 @@ use Symfony\Component\Serializer\Annotation\Groups;
 #[ApiResource]
 #[Get(normalizationContext: ['groups' => ['User_read']], security: "is_granted('ROLE_USER')")]
 #[GetCollection(normalizationContext: ['groups' => ['User_read']], security: "is_granted('ROLE_USER')")]
-#[Post(normalizationContext: ['groups' => ['User_read']], denormalizationContext: ['groups' => ['User_write']], security: "is_granted('ROLE_USER')")]
+#[Post(
+    uriTemplate: '/poste_etudiants/cv/{posteId}/{etudiantId}',
+    controller: PosteEtudiantPostController::class,
+    openapi: new Model\Operation(
+        requestBody: new Model\RequestBody(
+            content: new \ArrayObject([
+                'multipart/form-data' => [
+                    'schema' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'file' => [
+                                'type' => 'string',
+                                'format' => 'binary',
+                            ],
+                        ],
+                    ],
+                ],
+            ])
+        )
+    ),
+    normalizationContext: ['groups' => ['User_read']],
+    security: "is_granted('ROLE_USER')",
+    deserialize: false
+),]
 #[Patch(normalizationContext: ['groups' => ['User_read']], denormalizationContext: ['groups' => ['User_write']], security: "is_granted('ROLE_USER')")]
 #[Delete(security: "is_granted('ROLE_USER')")]
 #[Get(
@@ -45,7 +70,7 @@ class PosteEtudiant
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['User_read', 'User_write'])]
+    #[Groups(['User_read'])]
     private ?int $id = null;
 
     #[ORM\Column(type: Types::BLOB)]
@@ -54,13 +79,13 @@ class PosteEtudiant
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['User_read', 'User_write'])]
+    #[Groups(['User_read'])]
     #[ApiProperty(example: '/api/users/0')]
     private ?User $students = null;
 
     #[ORM\ManyToOne(inversedBy: 'posteEtudiants')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Groups(['User_read', 'User_write'])]
+    #[Groups(['User_read'])]
     private ?Poste $postes = null;
 
     #[ORM\Column(length: 10, nullable: false)]
