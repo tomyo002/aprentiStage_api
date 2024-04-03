@@ -52,7 +52,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups(['User_read'])]
+    #[Groups(['User_read', 'User_me'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100, unique: true)]
@@ -83,6 +83,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $firstname = null;
 
     #[ORM\OneToMany(mappedBy: 'students', targetEntity: PosteEtudiant::class, orphanRemoval: true)]
+    #[Groups(['User_me'])]
     private Collection $posteEtudiants;
 
     public function __construct()
