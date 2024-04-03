@@ -19,12 +19,12 @@ class PosteEtudiantPostController extends AbstractController
 
     public function __invoke(Request $request): JsonResponse
     {
-        $uploadedFile = $request->files->get('file')->getRealPath();
+        $uploadedFile = $request->files->get('file')?->getRealPath();
         $posteId = $request->attributes->get('posteId');
         $etudiantId = $request->attributes->get('etudiantId');
 
         if (!$uploadedFile) {
-            throw new BadRequestHttpException('"file" is required');
+            throw new BadRequestHttpException("'file' is required");
         }
 
         $mediaObject = new PosteEtudiant();
