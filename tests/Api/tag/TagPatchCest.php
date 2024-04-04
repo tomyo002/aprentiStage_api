@@ -26,8 +26,7 @@ class TagPatchCest
     {
         TagFactory::createOne();
         $I->sendPatch('/api/tags/1');
-        $I->seeCurrentRouteIs('app_login');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToPatchTag(ApiTester $I): void

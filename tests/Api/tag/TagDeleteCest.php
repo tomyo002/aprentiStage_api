@@ -15,7 +15,7 @@ class TagDeleteCest
     {
         TagFactory::createOne();
         $I->sendDelete('/api/tags/1');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToDeleteTag(ApiTester $I): void
