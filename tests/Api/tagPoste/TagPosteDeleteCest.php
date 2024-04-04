@@ -21,8 +21,7 @@ class TagPosteDeleteCest
         TagFactory::createOne();
         TagPosteFactory::createOne();
         $I->sendDelete('/api/tag_postes/1');
-        $I->seeCurrentRouteIs('app_login');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToDeleteTagPoste(ApiTester $I): void
