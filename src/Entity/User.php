@@ -4,7 +4,6 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\Patch;
 use App\Repository\UserRepository;
 use App\State\MeProvider;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -39,11 +38,6 @@ use Symfony\Component\Serializer\Annotation\Groups;
     normalizationContext: ['groups' => ['User_me']],
     security: "is_granted('ROLE_USER') and object==user",
     provider: MeProvider::class, )]
-#[Patch(
-    normalizationContext: ['groups' => ['User_read', 'User_me']],
-    denormalizationContext: ['groups' => ['User_write']],
-    security: "is_granted('ROLE_ADMIN') and user==object"
-)]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
