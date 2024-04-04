@@ -26,8 +26,7 @@ class EntreprisePatchCest
     {
         EntrepriseFactory::createOne();
         $I->sendPatch('/api/entreprises/1');
-        $I->seeCurrentRouteIs('app_login');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToPatchEntreprise(ApiTester $I): void

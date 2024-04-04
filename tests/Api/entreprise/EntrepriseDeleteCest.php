@@ -15,7 +15,7 @@ class EntrepriseDeleteCest
     {
         EntrepriseFactory::createOne();
         $I->sendDelete('/api/entreprises/1');
-        $I->seeResponseCodeIs(401);
+        $I->seeResponseCodeIs(HttpCode::UNAUTHORIZED);
     }
 
     public function authenticatedUserForbiddenToDeleteEntreprise(ApiTester $I): void
