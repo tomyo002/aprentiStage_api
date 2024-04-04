@@ -17,7 +17,7 @@ class PosteDeleteCest
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
         $I->sendDelete('/api/postes/1');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToDeletePoste(ApiTester $I): void
