@@ -18,7 +18,7 @@ class UserGetCest
         ];
     }
 
-    public function anonymousUserGetSimpleUserElement(ApiTester $I): void
+    public function anonymousUserCantGetSimpleUserElement(ApiTester $I): void
     {
         // 1. 'Arrange'
         $data = [
@@ -32,10 +32,7 @@ class UserGetCest
         $I->sendGet('/api/users/1');
 
         // 3. 'Assert'
-        $I->seeResponseCodeIsSuccessful();
-        $I->seeResponseIsJson();
-        $I->seeResponseIsAnEntity(User::class, '/api/users/1');
-        $I->seeResponseIsAnItem(self::expectedProperties(), $data);
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserGetSimpleUserElementForOthers(ApiTester $I): void
