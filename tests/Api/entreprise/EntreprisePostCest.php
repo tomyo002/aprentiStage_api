@@ -14,8 +14,7 @@ class EntreprisePostCest
     public function anonymousUserForbiddenToPostEntreprise(ApiTester $I): void
     {
         $I->sendPost('/api/entreprises');
-        $I->seeCurrentRouteIs('app_login');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToPostEntreprise(ApiTester $I): void

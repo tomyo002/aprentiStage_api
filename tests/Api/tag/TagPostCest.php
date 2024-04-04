@@ -13,8 +13,7 @@ class TagPostCest
     public function anonymousUserForbiddenToPostTag(ApiTester $I): void
     {
         $I->sendPost('/api/tags');
-        $I->seeCurrentRouteIs('app_login');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToPostTag(ApiTester $I): void

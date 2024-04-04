@@ -17,7 +17,7 @@ class PosteEtudPatchCest
     {
         return [
             'id' => 'integer',
-            'students' => 'string',
+            'students' => 'array',
             'postes' => 'string',
             'statut' => 'string',
         ];
@@ -30,8 +30,7 @@ class PosteEtudPatchCest
         UserFactory::createOne();
         PosteEtudiantFactory::createOne();
         $I->sendPatch('/api/poste_etudiants/1');
-        $I->seeCurrentRouteIs('app_login');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserCanToPatchPosteEtudiant(ApiTester $I): void

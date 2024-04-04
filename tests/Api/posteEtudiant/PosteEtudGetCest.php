@@ -17,7 +17,7 @@ class PosteEtudGetCest
     {
         return [
             'id' => 'integer',
-            'students' => 'string',
+            'students' => 'array',
             'postes' => 'string',
             'statut' => 'string',
         ];

@@ -35,8 +35,7 @@ class PostePatchCest
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
         $I->sendPatch('/api/postes/1');
-        $I->seeCurrentRouteIs('app_login');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToPatchPoste(ApiTester $I): void

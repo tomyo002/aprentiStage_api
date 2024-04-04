@@ -19,7 +19,7 @@ class PosteEtudDeleteCest
         UserFactory::createOne();
         PosteEtudiantFactory::createOne();
         $I->sendDelete('/api/poste_etudiants/1');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserCanToDeletePosteEtudiant(ApiTester $I): void

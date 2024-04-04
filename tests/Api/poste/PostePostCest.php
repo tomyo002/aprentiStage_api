@@ -17,8 +17,7 @@ class PostePostCest
         EntrepriseFactory::createOne();
         PosteFactory::createOne();
         $I->sendPost('/api/postes');
-        $I->seeCurrentRouteIs('app_login');
-        $I->seeResponseCodeIsSuccessful();
+        $I->seeResponseCodeIs(401);
     }
 
     public function authenticatedUserForbiddenToPostPoste(ApiTester $I): void
