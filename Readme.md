@@ -67,3 +67,11 @@ détruit l'ancienne et génère une nouvelle :
 ```shell
 composer db
 ```
+
+
+## lancement du docker
+lancer le fichier run.sh
+
+puis lancer la commande pour remplir la bd :
+docker run --rm   --network=sae4-01-api_sae   -v ./docker:/request   mariadb:10.2.25   sh -c "mysql -h db -u user --password=MySuperPassw0rd sae_s4 < /request/dare0005_stage_sae4-01.sql"
+
